@@ -49,4 +49,27 @@
                 throw new PDOException("Erreur lors de la suppression de l’étudiant.");
             }
         }
+
+        public function find(int $id){
+            try{
+                $stmt = $this->conn->prepare("SELECT * FROM etudiants WHERE matricule = :id");
+                $stmt->execute([':id' => $id]);
+                return $stmt->fetch();
+            }
+            catch(PDOException $e){
+                throw new PDOException("matricule invalide!!!");
+            }
+        }
+
+        public function update($data){
+            try{
+                $stmt = $this->conn->prepare("UPDATE etudiants SET nom = :nom, prenom = :prenom, sexe = :sexe, adresse = :adresse, tel = :tel, dateNaissance = :dateNaissance, filiere = :filiere, annee = :annee, typeBac = :typeBac
+                    WHERE matricule = :matricule"
+                );
+                $stmt->execute(['nom' => $data['nom'], 'prenom' => $data['prenom'], 'sexe' => $data['sexe'], 'adresse' => $data['adresse'], 'tel' => $data['tel'], 'dateNaissance' => $data['dateNaissance'], 'filiere' => $data['filiere'], 'annee' => $data['annee'], 'typeBac' => $data['typeBac'], 'matricule' => $data['matricule'],]);
+            }
+            catch(PDOException $e){
+                throw new PDOException("une Erreur est survenue lors de la modification");
+            }
+        }
     }
