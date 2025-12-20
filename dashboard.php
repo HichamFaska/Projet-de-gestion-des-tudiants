@@ -18,7 +18,7 @@
         <div class="d-flex justify-content-between align-items-center my-3">
             <h3 class="fw-bold"><i class="fa fa-user"></i> Liste des étudiants du BTS</h3>
             <div class="d-flex gap-2">
-                <a class="btn btn-sm btn-dark text-white" href="addStudiant.php"><i class="fa fa-plus"></i></a>
+                <button class="btn btn-sm btn-dark text-white" data-bs-toggle="modal" data-bs-target="#addEtudiantModal" ><i class="fa fa-plus"></i></button>
                 <a class="btn btn-sm btn-dark text-white" href="export.php"><i class="fa fa-file-export"></i> Exporter</a>
                 <a class="btn btn-sm btn-dark text-white" href="download.php"><i class="fa fa-download"></i></a>
             </div>
@@ -49,6 +49,104 @@
         </div>
     </div>
 </div>
+
+<!-- boite modal pour ajouter un etudiant  -->
+    <div class="modal fade" id="addEtudiantModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <form action="addStudiant.php" method="POST">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fa fa-user-plus"></i> Ajouter un étudiant
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nom</label>
+                                <input type="text" name="nom" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Prénom</label>
+                                <input type="text" name="prenom" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Sexe</label>
+                                <select name="sexe" class="form-select" required>
+                                    <option value="">Choisir</option>
+                                    <option value="H">Homme</option>
+                                    <option value="F">Femme</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Date de naissance</label>
+                                <input type="date" name="dateNaissance" class="form-control">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Téléphone</label>
+                                <input type="text" name="tel" class="form-control">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Adresse</label>
+                                <textarea name="adresse" class="form-control" rows="2"></textarea>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Filière</label>
+                                <select name="filiere" class="form-select" required>
+                                    <option value="">Choisir</option>
+                                    <option value="DWFS">DWFS</option>
+                                    <option value="MI">MI</option>
+                                    <option value="PME">PME</option>
+                                    <option value="ENGER">ENGER</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Année</label>
+                                <select name="annee" class="form-select" required>
+                                    <option value="">Choisir</option>
+                                    <option value="1er">1ère année</option>
+                                    <option value="2eme">2ème année</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Type de Bac</label>
+                                <select name="typeBac" class="form-select" required>
+                                    <option value="">Choisir</option>
+                                    <option value="SM">SM</option>
+                                    <option value="PC">PC</option>
+                                    <option value="SVT">SVT</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Annuler
+                        </button>
+                        <button type="submit" class="btn btn-dark">
+                            Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
