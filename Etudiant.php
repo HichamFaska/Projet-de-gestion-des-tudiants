@@ -26,4 +26,17 @@
                 echo $e->getMessage();
             }
         }
+
+        public function create(array $etudiant):bool{
+            try{
+                $stmt = $this->conn->prepare("INSERT INTO etudiants (nom, prenom, sexe, adresse, tel, dateNaissance, filiere, annee, typeBac) VALUES
+                    (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ");
+                $stmt->execute([$etudiant['nom'],$etudiant['prenom'],$etudiant['sexe'],$etudiant['adresse'],$etudiant['tel'],$etudiant['dateNaissance'],$etudiant['filiere'],$etudiant['annee'],$etudiant['typeBac']]);
+                return true;
+            }
+            catch(PDOException $e){
+                throw new PDOException("Oups, une erreur est survenue!!");
+            }
+        }
     }

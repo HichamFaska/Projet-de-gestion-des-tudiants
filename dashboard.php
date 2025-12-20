@@ -1,6 +1,7 @@
 <?php
     require_once "Database.php";
     require_once "Etudiant.php";
+    session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,6 +15,19 @@
 </head>
 <body>
 <div class="container my-3">
+    <?php if(isset($_SESSION['succes'])): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa fa-check-circle me-2"></i><?= $_SESSION['succes']; unset($_SESSION['succes']); ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['erreur'])): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"></i><?= $_SESSION['erreur']; unset($_SESSION['erreur']) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    <?php endif; ?>
     <div class="card card-body my-2">
         <div class="d-flex justify-content-between align-items-center my-3">
             <h3 class="fw-bold"><i class="fa fa-user"></i> Liste des étudiants du BTS</h3>
