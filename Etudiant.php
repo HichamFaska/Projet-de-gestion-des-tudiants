@@ -39,4 +39,14 @@
                 throw new PDOException("Oups, une erreur est survenue!!");
             }
         }
+
+        public function delete(int $id):void{
+            try{
+                $stmt = $this->conn->prepare("DELETE FROM etudiants WHERE matricule = :id");
+                $stmt->execute([':id' => $id]);
+            }
+            catch(PDOException $e){
+                throw new PDOException("Erreur lors de la suppression de l’étudiant.");
+            }
+        }
     }
